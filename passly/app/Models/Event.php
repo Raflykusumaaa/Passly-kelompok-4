@@ -12,4 +12,19 @@ class Event extends Model
         'date' => 'date',
         'tickets' => 'array',
     ];
+
+    public function getMinPriceAttribute(): int
+    {
+        return (int) collect($this->tickets)->min('price');
+    }
+
+    public function getIconAttribute(): string
+    {
+        return [
+            'Olahraga' => '🏃', 'Pameran' => '🖼️', 'Bazar' => '🛍️',
+            'Musik' => '🎵', 'Seminar' => '🎤',
+        ][$this->category] ?? '🎫';
+    }
 }
+
+
