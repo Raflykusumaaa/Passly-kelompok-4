@@ -30,6 +30,13 @@ class Event extends Model
     {
         return 'slug';
     }
+
+    public function hotels()
+    {
+        return $this->belongsToMany(Hotel::class)
+            ->withPivot('distance_km')
+            ->orderBy('event_hotel.distance_km');
+    }
 }
 
 
