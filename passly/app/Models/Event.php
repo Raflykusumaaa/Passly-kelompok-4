@@ -25,6 +25,11 @@ class Event extends Model
             'Musik' => '🎵', 'Seminar' => '🎤',
         ][$this->category] ?? '🎫';
     }
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
 }
 
 

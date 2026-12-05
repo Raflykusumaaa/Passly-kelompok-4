@@ -12,14 +12,14 @@
     <div class="top">Beli tiket event, dapat rekomendasi hotel terdekat</div>
     <div class="w">
         <div class="hm">
+            <form class="srch" action="{{ route('events.index') }}">
+                <input name="q" placeholder="Cari event" value="{{ request('q') }}">
+            </form>
             <a class="logo" href="/">Passly</a>
-            <nav class="cats">
-                <a href="#">Olahraga</a>
-                <a href="#">Pameran</a>
-                <a href="#">Bazar</a>
-                <a href="#">Musik</a>
-                <a href="#">Seminar</a>
-            </nav>
+            @foreach (\App\Http\Controllers\EventController::CATEGORIES as $c)
+                <a href="{{ route('events.index', ['category' => $c]) }}"
+                class="{{ request('category') === $c ? 'on' : '' }}">{{ $c }}</a>
+            @endforeach
         </div>
     </div>
 </header>
