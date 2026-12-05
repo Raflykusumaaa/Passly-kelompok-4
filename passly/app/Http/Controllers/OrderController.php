@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Event;
 use Illuminate\Http\Request;
+use App\Models\Order;
+use Illuminate\Support\Str;
 
 class OrderController extends Controller
 {
@@ -42,5 +44,35 @@ class OrderController extends Controller
         }
 
         return view('checkout', ['cart' => $cart, 'event' => Event::findOrFail($cart['event_id'])]);
+    }
+
+    // Buat pesanan (pembayaran hanya simulasi)
+    public function store(Request $request)
+    {
+        $cart = session('cart');
+        if (! $cart) {
+            return redirect()->route('events.index');
+        }
+
+        $data = $request->validate([
+            'name' => 'required|string|max:100',
+            'email' => 'required|email|max:100',
+            'payment' => 'required|in:va,ewallet,card',
+        ]);
+
+        $order = Order::create([
+            'code' => 'PSL-' . Str::upper(Str::random(5)),
+            'event_id' => $cart['event_id'],
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'payment' => $data['payment'],
+            'items' => $cart['items'],
+            'total' => $cart['total'],
+        ]);
+
+        session()->push('orders', $order->code);
+        session()->forget('cart');
+
+        return redirect()->route('orders.success', $order);
     }
 }
