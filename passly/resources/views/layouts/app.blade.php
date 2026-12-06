@@ -24,6 +24,12 @@
             <form class="srch" action="{{ route('events.index') }}">
                 <input name="q" placeholder="Cari event" value="{{ request('q') }}">
             </form>
+            <a class="ic" href="{{ route('tickets') }}" title="Tiket Saya">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+                @if (count(session('orders', [])))
+                    <b>{{ count(session('orders', [])) }}</b>
+                @endif
+            </a>
         </div>
     </div>
 </header>
