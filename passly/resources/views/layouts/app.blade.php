@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
-<body>
+<body class="@yield('bodyclass')">
 <header>
     <div class="top">Beli tiket event, dapat rekomendasi hotel terdekat</div>
     <div class="w">
@@ -33,9 +33,14 @@
         </div>
     </div>
 </header>
+@yield('hero')
 <main>
     @yield('content')
     @stack('scripts')
 </main>
+<footer class="w mut" style="font-size:13px;padding-bottom:110px">
+    Prototipe tugas kuliah Technopreneurship. Pembelian tiket hanya simulasi.
+    Harga dan rating hotel bersifat perkiraan, cek ke penyelenggara atau situs hotel.
+</footer>
 </body>
 </html>

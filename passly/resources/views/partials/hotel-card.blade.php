@@ -1,5 +1,9 @@
 <div class="card s">
-    <div class="hot">🏨<em>★ {{ $hotel->rating }}</em></div>
+    @php($himg = $hotel->image ? asset('images/' . $hotel->image) : null)
+    <div class="hot {{ $himg ? 'has-img' : '' }}" @if ($himg) style="background-image:url('{{ $himg }}')" @endif>
+        @unless ($himg)🏨@endunless
+        <em>★ {{ $hotel->rating }}</em>
+    </div>
     <b>{{ $hotel->name }}</b>
     <div class="mut">
         {{ $hotel->pivot->distance_km }} km dari lokasi,
