@@ -14,9 +14,10 @@ class EventController extends Controller
 
     public function home()
     {
-        $events = Event::orderBy('id')->take(4)->get();
-
-        return view('home', ['events' => $events]);
+        return view('home', [
+            'events' => Event::orderBy('id')->take(4)->get(),
+            'allEvents' => Event::orderBy('date')->get(),
+        ]);
     }
 
     public function index(Request $request)

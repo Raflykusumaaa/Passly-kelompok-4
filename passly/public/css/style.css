@@ -92,3 +92,11 @@ header{transition:background .25s}
 .home:not(.scrolled)::before{background:transparent}
 .home .srch{background:#fff;border:1px solid var(--line)}
 .home .srch input{color:#111}
+
+/* Tata letak lebar: margin kiri-kanan kecil, kartu lebih besar */
+.wide main,.wide .w{max-width:1920px;padding-left:clamp(16px,4vw,72px);padding-right:clamp(16px,4vw,72px)}
+.wide .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.wide .pc .pst{height:300px}
+.wide h2{font-size:24px;margin:40px 0 16px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline}
+.sec-head a{font-weight:800;text-decoration:underline}

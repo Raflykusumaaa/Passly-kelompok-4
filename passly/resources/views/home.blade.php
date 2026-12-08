@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('bodyclass', 'home')
+@section('bodyclass', 'home wide')
 
 @section('hero')
 <section class="slides" aria-label="Sorotan event">
@@ -19,12 +19,24 @@
 @endsection
 
 @section('content')
-<h2>Event populer</h2>
-<div class="grid">
-    @foreach ($events as $event)
-        @include('partials.event-card', ['event' => $event])
-    @endforeach
-</div>
+    <div class="sec-head">
+        <h2>Event populer</h2>
+    </div>
+    <div class="grid">
+        @foreach ($events as $event)
+            @include('partials.event-card', ['event' => $event])
+        @endforeach
+    </div>
+
+    <div class="sec-head">
+        <h2>Event Seru Untukmu</h2>
+        <a href="{{ route('events.index') }}">Lihat semua</a>
+    </div>
+    <div class="grid">
+        @foreach ($allEvents as $event)
+            @include('partials.event-card', ['event' => $event])
+        @endforeach
+    </div>
 @endsection
 
 @push('scripts')
