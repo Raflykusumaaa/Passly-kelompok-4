@@ -41,6 +41,7 @@
 <footer class="w mut" style="font-size:13px;padding-bottom:110px">
     Prototipe tugas kuliah Technopreneurship. Pembelian tiket hanya simulasi.
     Harga dan rating hotel bersifat perkiraan, cek ke penyelenggara atau situs hotel.
+    <br>Data hotel: © OpenStreetMap contributors (lisensi ODbL).
 </footer>
 </body>
 </html>

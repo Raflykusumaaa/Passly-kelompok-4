@@ -2,14 +2,17 @@
     @php($himg = $hotel->image ? asset('images/' . $hotel->image) : null)
     <div class="hot {{ $himg ? 'has-img' : '' }}" @if ($himg) style="background-image:url('{{ $himg }}')" @endif>
         @unless ($himg)🏨@endunless
-        <em>★ {{ $hotel->rating }}</em>
+        @if ($hotel->rating > 0)<em>★ {{ $hotel->rating }}</em>@endif
     </div>
     <b>{{ $hotel->name }}</b>
+    @if ($hotel->address)<div class="mut">{{ $hotel->address }}</div>@endif
     <div class="mut">
         {{ $hotel->pivot->distance_km }} km dari lokasi,
         ±{{ max(1, round($hotel->pivot->distance_km * 12)) }} menit jalan
     </div>
-    <div class="pr">Rp {{ number_format($hotel->price, 0, ',', '.') }} <span>/ malam</span></div>
+    @if ($hotel->price > 0)
+        <div class="pr">Rp {{ number_format($hotel->price, 0, ',', '.') }} <span>/ malam</span></div>
+    @endif
     @if ($selectable ?? false)
         <label><input type="checkbox" name="hotels[]" value="{{ $hotel->id }}"> Simpan</label>
     @endif

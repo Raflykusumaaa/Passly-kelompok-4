@@ -11,6 +11,9 @@ class Event extends Model
     protected $casts = [
         'date' => 'date',
         'tickets' => 'array',
+        'latitude' => 'float',
+        'longitude' => 'float',
+        'hotels_synced_at' => 'datetime',
     ];
 
     public function getMinPriceAttribute(): int
