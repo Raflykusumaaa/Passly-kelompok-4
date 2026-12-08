@@ -56,10 +56,15 @@ class EventSeeder extends Seeder
             'malang-bersepeda' => 'events/fun-bike-merapi.jpg',
             'pameran-seni-rupa-jogja' => 'events/pameran-seni-rupa-jogja.jpg',
             'b2b-tech-asia-expo-2026' => 'events/tech-expo.jpg',
+            'bazar-umkm-akhir-tahun' => 'events/bazar-umkm.jpg',
+            'malam-tahun-baru-live' => 'events/festival-musik.jpg',
+            'startup-day-seminar' => 'events/startup-day.jpg',
+            'bazar-buku-murah' => 'events/bazar-buku.jpg',
         ];
 
         foreach ($images as $slug => $imagePath) {
             Event::where('slug', $slug)->update(['image' => $imagePath]);
+        }
 
         // Titik lokasi event (lintang, bujur) untuk pencarian hotel terdekat
         $coords = [
@@ -67,16 +72,14 @@ class EventSeeder extends Seeder
             'malang-bersepeda'        => [-7.982455118857315, 112.63086493833538], // Alun-Alun Malang
             'pameran-seni-rupa-jogja' => [-7.815162650183099, 110.34930553833205], // lokasi pameran
             'b2b-tech-asia-expo-2026' => [-6.224317044342776, 106.82865006529123], // Kuningan City Grand Ballroom
-            'bazar-umkm-akhir-tahun'  => [-7.4700642747675, 110.2213528364762],// lap rindam mgl
-            'bazar-buku-murah'        => [-7.799428101380334, 110.40418494045348],// jogja expo center
-            'malam-tahun-baru-live'   => [-6.984029095168164, 110.41079633224659], //lawang sewu
-            'startup-day-seminar'     => [-7.053138835321605, 110.43309010763384], // muladi dome gedung serba guna undip
+            'bazar-umkm-akhir-tahun'  => [-7.4700642747675, 110.2213528364762],    // Lapangan Rindam Magelang
+            'bazar-buku-murah'        => [-7.799428101380334, 110.40418494045348], // Jogja Expo Center
+            'malam-tahun-baru-live'   => [-6.984029095168164, 110.41079633224659], // Lawang Sewu
+            'startup-day-seminar'     => [-7.053138835321605, 110.43309010763384], // Muladi Dome Undip
         ];
 
         foreach ($coords as $slug => [$lat, $lng]) {
             Event::where('slug', $slug)->update(['latitude' => $lat, 'longitude' => $lng]);
         }
-
     }
-}
 }
