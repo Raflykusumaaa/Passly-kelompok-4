@@ -15,11 +15,11 @@
 
 <form method="POST" action="{{ route('orders.hotels', $order) }}">
     @csrf
-    <div class="hs">
-        @foreach ($order->event->hotels as $hotel)
-            @include('partials.hotel-card', ['hotel' => $hotel, 'selectable' => true])
-        @endforeach
-    </div>
+        <div class="hs">
+            @foreach ($order->event->hotels as $hotel)
+    @include('partials.hotel-card', ['hotel' => $hotel, 'event' => $order->event, 'selectable' => true])
+            @endforeach
+        </div>
     <p>
         <button class="btn">Simpan dan lihat Tiket Saya</button>
         <a class="btn o" href="{{ route('tickets') }}">Lewati</a>

@@ -70,3 +70,5 @@ a.btn{display:inline-block}
 .srch{margin:0}
 .srch input{margin:0}
 label{cursor:pointer}
+.ota{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.ota .chip{padding:4px 10px;font-size:12px}

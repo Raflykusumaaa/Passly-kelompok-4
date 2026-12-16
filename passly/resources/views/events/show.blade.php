@@ -38,7 +38,7 @@
 <h2>Hotel terdekat dari lokasi</h2>
 <div class="hs">
     @foreach ($event->hotels as $hotel)
-        @include('partials.hotel-card', ['hotel' => $hotel])
+       @include('partials.hotel-card', ['hotel' => $hotel, 'event' => $event])
     @endforeach
 </div>
 
