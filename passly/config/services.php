@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    'hotels' => [
+        'provider' => env('HOTEL_PROVIDER', 'osm'),   // osm | google
+        'google_key' => env('GOOGLE_PLACES_KEY'),
+        'radius_m' => 5000,
+        'max' => 10,
+        'user_agent' => env('HOTEL_USER_AGENT', 'PasslyStudentProject/1.0 (tugas kuliah)'),
+    ],
+
 ];

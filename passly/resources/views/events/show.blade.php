@@ -37,9 +37,11 @@
 
 <h2>Hotel terdekat dari lokasi</h2>
 <div class="hs">
-    @foreach ($event->hotels as $hotel)
+    @forelse ($event->hotels as $hotel)
        @include('partials.hotel-card', ['hotel' => $hotel, 'event' => $event])
-    @endforeach
+    @empty
+        <p class="mut">Belum ada hotel terdata dalam radius 3 km dari lokasi ini.</p>
+    @endforelse
 </div>
 
 <div class="bar">

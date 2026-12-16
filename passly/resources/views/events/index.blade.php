@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@section('bodyclass', 'wide')
 @section('title', 'Event')
 
 @section('content')

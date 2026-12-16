@@ -28,10 +28,10 @@ class HotelSeeder extends Seeder
 
    
         $map = [
-            'Magelang Run 10K' => ['mgl', [0.4, 1.1, 2.3]],
-            'Fun Bike Merapi' => ['jog', [3.2, 1.4, 6.8]],
+            'HK Fun Run 10K' => ['mgl', [0.4, 1.1, 2.3]],
+            'Malang bersepeda' => ['jog', [3.2, 1.4, 6.8]],
             'Pameran Seni Rupa Jogja' => ['jog', [0.8, 1.9, 2.6]],
-            'Tech & Gadget Expo' => ['smg', [1.2, 0.6, 2.1]],
+            'B2B Tech Asia Expo 2026' => ['smg', [1.2, 0.6, 2.1]],
             'Bazar UMKM Akhir Tahun' => ['mgl', [2.0, 0.9, 3.5]],
             'Bazar Buku Murah' => ['jog', [1.5, 0.7, 2.9]],
             'Malam Tahun Baru Live' => ['smg', [0.5, 1.8, 2.7]],
