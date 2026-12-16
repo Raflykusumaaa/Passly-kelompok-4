@@ -11,27 +11,27 @@
 
 | Anggota | Akun GitHub | Kartu Sprint | Branch | Pull Request |
 |---|---|---|---|---|
-| [Nama Rafly] | Raflykusumaaa | [Nama kartu 1] | `fitur-...` | [tautan PR] |
-| [Nama anggota 2] | bintangpermana1140-netizen | [Nama kartu 2] | `fitur-...` | [tautan PR] |
-| [Nama anggota 3] | firdiyansyahmohaziz-blip | [Nama kartu 3] | `fitur-...` | [tautan PR] |
+| Rafly Kusuma Adisetiawan | Raflykusumaaa | Setup proyek, daftar dan detail event, checkout, Smart Journey dan Tiket Saya, pencarian hotel terdekat lewat API, tampilan (banner dan tata letak), data dan poster event | `setup-laravel`, `fitur-beranda-event`, `fitur-api-hotel`, `tampilan-lebar` | [PR #2](https://github.com/Raflykusumaaa/Passly-kelompok-4/pull/2), [PR #4](https://github.com/Raflykusumaaa/Passly-kelompok-4/pull/4) |
+| Bintang Permana putra | bintangpermana1140-netizen | Uji pengguna, dokumentasi, dan papan kerja | `docs-uji-pengguna` | [tautan PR] |
+| Moh Aziz Firdiyansyah | firdiyansyahmohaziz-blip | Link hotel: tombol ke OTA dan pencatat klik (commit `e155dcc`) | `fitur-link-hotel` | [PR #3](https://github.com/Raflykusumaaa/Passly-kelompok-4/pull/3) |
 
-**Sprint Goal:** [Tulis dari Pertemuan 11. Contoh: pengguna dapat mencatat pengeluaran sampai melihat jatah harian.]
+**Sprint Goal:** Pengguna dapat memilih event, membeli tiket (simulasi), lalu melihat hotel terdekat dari lokasi event dan menyimpannya ke Tiket Saya.
 
 ---
 
 ## 2. Bentuk MVP
 
-**Asumsi paling berisiko:** [Satu kalimat. Contoh: Mahasiswa mau mencatat pengeluaran setiap hari jika caranya sangat singkat.]
+**Asumsi paling berisiko:** Pembeli tiket event mau melihat dan mempertimbangkan hotel terdekat lewat Passly, bukan mencarinya sendiri di tempat lain.
 
 **Bentuk MVP yang dipilih:** MVP fungsional satu alur utama (dibangun dengan Laravel)
 
-**Alasan:** [Dua sampai tiga kalimat. Jelaskan mengapa bentuk ini paling murah untuk menguji asumsi di atas dan apa yang akan diukur.]
+**Alasan:** Nilai Passly baru terlihat ketika pengguna menjalani alur sungguhan dari memilih tiket sampai melihat hotel terdekat, sehingga MVP fungsional satu alur utama paling tepat. Pemesanan hotel tidak dibuat sendiri, melainkan diarahkan ke situs reservasi (OTA), karena itu jauh lebih murah dan tetap cukup untuk menguji asumsi. Yang diukur: pengguna menyelesaikan tugas tanpa bantuan dan jumlah klik pada tombol hotel.
 
 ---
 
 ## 3. Cara Menjalankan atau Membuka MVP
 
-**Tautan MVP (jika diterbitkan):** [tautan]
+**Syarat menjalankan lokal:** PHP 8.3 atau lebih baru, Composer, Git, dan koneksi internet (untuk `composer install` dan pencarian hotel).
 
 **Atau jalankan secara lokal:**
 
@@ -42,8 +42,8 @@ cd passly
 composer install
 cp .env.example .env   # Windows CMD: copy .env.example .env
 php artisan key:generate
-php artisan migrate
-php artisan db:seed --class=PasslySeeder
+php artisan migrate:fresh --seed
+php artisan hotels:sync
 php artisan serve
 # buka http://127.0.0.1:8000
 ```
@@ -83,18 +83,32 @@ Diuji pada [jumlah] orang di luar tim. Tugas yang diberikan: "[tulis tugasnya]".
 
 | Fitur | Alasan |
 |---|---|
-| [contoh: Login akun] | [contoh: Tidak diperlukan untuk menguji asumsi utama] |
-| [contoh: Notifikasi] | [Masuk Product Backlog Sprint berikutnya] |
+| Login akun dan riwayat pesanan lintas perangkat | Tidak diperlukan untuk menguji asumsi utama. Tiket Saya memakai session browser |
+| Pembayaran sungguhan dan pemesanan hotel langsung | Butuh kerja sama penyelenggara dan hotel. Hotel diarahkan ke OTA, pembayaran tiket hanya simulasi |
+| Harga per malam dan foto hotel | API pencarian hotel tidak menyediakannya. Pengguna diarahkan ke Agoda, Traveloka, dan Tiket.com lewat tombol di kartu hotel |
+| Notifikasi dan panel admin | Masuk Product Backlog Sprint berikutnya |
 
 ---
 
-## 7. Papan Kerja
+## 7. Sumber Data dan Gambar
+
+| Data | Sumber |
+|---|---|
+| Hotel terdekat (radius 3 km dari titik lokasi event) | OpenStreetMap lewat Overpass API, data © OpenStreetMap contributors (lisensi ODbL). Jarak dihitung dari koordinat event |
+| Nama, tanggal, harga, dan poster event | [isi: sumber tiap event, misalnya akun resmi penyelenggara, beserta tanggal pengambilan] |
+| Foto banner Beranda (`konser.jpg`, `lari.jpg`, `pameran.jpg`) | [isi: sumber dan lisensi tiap foto] |
+
+Poster dan foto dipakai untuk keperluan tugas kuliah non-komersial dengan mencantumkan sumbernya.
+
+---
+
+## 8. Papan Kerja
 
 [Tautan Trello / Jira / Notion]
 
 ---
 
-## 8. Bukti Alur Utama
+## 9. Bukti Alur Utama
 
 [Satu rekaman layar atau tiga tangkapan layar yang memperlihatkan alur utama.]
 
@@ -106,6 +120,6 @@ Diuji pada [jumlah] orang di luar tim. Tugas yang diberikan: "[tulis tugasnya]".
 
 ---
 
-## 9. Akses Dosen
+## 10. Akses Dosen
 
 Akun `sugacode` sudah diundang sebagai collaborator pada repositori ini.
